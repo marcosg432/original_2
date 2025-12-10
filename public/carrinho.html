@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Brisa Imperial Resort</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/carrinho.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Brisa Imperial Resort
+                </h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Início</a></li>
+                <li><a href="/quartos">Quartos</a></li>
+                <li><a href="/reserva">Reserva</a></li>
+                <li><a href="/sobre">Sobre</a></li>
+                <li><a href="/contato">Contato</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carrinho Section -->
+    <section class="carrinho-section" style="padding-top: 100px;">
+        <div class="container-carrinho">
+            <!-- Cabeçalho do Carrinho -->
+            <div class="carrinho-header-info">
+                <h1 id="carrinho-hotel-nome">Brisa Imperial Resort</h1>
+                <div class="carrinho-datas-info">
+                    <div class="info-item">
+                        <span class="info-label">Check-in:</span>
+                        <span class="info-value" id="carrinho-checkin-data">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Check-out:</span>
+                        <span class="info-value" id="carrinho-checkout-data">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Noites:</span>
+                        <span class="info-value" id="carrinho-noites-total">-</span>
+                    </div>
+                </div>
+                <div class="carrinho-hospede-info">
+                    <div class="info-item">
+                        <span class="info-label">Nome:</span>
+                        <span class="info-value" id="carrinho-nome-hospede">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Telefone:</span>
+                        <span class="info-value" id="carrinho-telefone-hospede">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">E-mail:</span>
+                        <span class="info-value" id="carrinho-email-hospede">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layout em duas colunas -->
+            <div class="carrinho-layout">
+                <!-- Coluna Esquerda: Informações da Suíte -->
+                <div class="carrinho-coluna-esquerda">
+                    <!-- Bloco da Suíte Selecionada -->
+                    <div class="suite-detalhes-card">
+                        <div class="suite-imagem-grande">
+                            <img id="suite-imagem-principal" src="" alt="Suíte">
+                        </div>
+                        <div class="suite-info-detalhada">
+                            <h2 id="suite-nome-carrinho">-</h2>
+                            <div class="suite-caracteristicas">
+                                <div class="caracteristica-item">
+                                    <span class="caracteristica-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <span class="caracteristica-texto" id="suite-ocupacao">-</span>
+                                </div>
+                                <div class="caracteristica-item">
+                                    <span class="caracteristica-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <span class="caracteristica-texto" id="suite-area">-</span>
+                                </div>
+                                <div class="caracteristica-item">
+                                    <span class="caracteristica-icon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 2V6" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M12 18V22" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M4.93 4.93L7.76 7.76" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M16.24 16.24L19.07 19.07" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M2 12H6" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M18 12H22" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M4.93 19.07L7.76 16.24" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M16.24 7.76L19.07 4.93" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="12" cy="12" r="4" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <span class="caracteristica-texto" id="suite-vista">-</span>
+                                </div>
+                            </div>
+                            <p class="suite-descricao-texto" id="suite-descricao">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Preços e Botão -->
+                <div class="carrinho-coluna-direita">
+                    <div class="precos-card">
+                        <h3>Resumo da Reserva</h3>
+                        <div class="preco-item">
+                            <span class="preco-label">Preço por noite:</span>
+                            <span class="preco-valor" id="preco-por-noite">R$ 0,00</span>
+                        </div>
+                        <div class="preco-item">
+                            <span class="preco-label">Total da estadia:</span>
+                            <span class="preco-valor-grande" id="total-estadia">R$ 0,00</span>
+                        </div>
+                        <div class="preco-info">
+                            <small>* Impostos e taxas não inclusos</small>
+                        </div>
+                        <div class="hospedes-info">
+                            <div class="hospede-info-item">
+                                <span>Adultos:</span>
+                                <span id="info-adultos">-</span>
+                            </div>
+                            <div class="hospede-info-item">
+                                <span>Crianças:</span>
+                                <span id="info-criancas">-</span>
+                            </div>
+                        </div>
+                        <button class="btn-reservar-agora" id="btn-reservar-agora" disabled>Reservar Agora</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Brisa Imperial Resort</h3>
+                    <p>Seu refúgio de luxo na Bahia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="/">Início</a></li>
+                        <li><a href="/quartos">Quartos</a></li>
+                        <li><a href="/reserva">Reserva</a></li>
+                        <li><a href="/sobre">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                            <path d="M22 16.92V19.92C22.0011 20.1985 21.9441 20.4742 21.8325 20.7292C21.7209 20.9842 21.5573 21.2126 21.3523 21.3992C21.1473 21.5857 20.9053 21.7262 20.6429 21.8117C20.3805 21.8971 20.1036 21.9256 19.83 21.895C16.7428 21.5356 13.787 20.5301 11.19 18.96C8.77382 17.5546 6.72533 15.5061 5.32 13.09C3.74996 10.4922 2.74449 7.53587 2.385 4.448C2.35441 4.17451 2.38284 3.89757 2.46821 3.63519C2.55359 3.37282 2.69398 3.1309 2.88043 2.926C3.06687 2.7211 3.29522 2.55757 3.55015 2.44607C3.80508 2.33457 4.08079 2.27766 4.36 2.279H7.36C7.96282 2.279 8.54113 2.51857 8.96351 2.94096C9.3859 3.36334 9.62547 3.94165 9.62547 4.544C9.62547 5.14635 9.3859 5.72466 8.96351 6.14704C8.54113 6.56943 7.96282 6.809 7.36 6.809C7.36 8.5 7.89 10.09 8.79 11.39C9.69 12.69 10.89 13.89 12.19 14.79C13.49 15.69 15.09 16.22 16.78 16.22C17.3824 16.22 17.9607 16.4596 18.3831 16.8819C18.8054 17.3043 19.045 17.8826 19.045 18.485V21.485C19.045 22.0874 18.8054 22.6657 18.3831 23.0881C17.9607 23.5104 17.3824 23.75 16.78 23.75H13.78" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        (67) 99334-4102
+                    </p>
+                    <p>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="L22 6L12 13L2 6" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        murilodiasms15@gmail.com
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Brisa Imperial Resort. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/carrinho.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Reserva - Brisa Imperial Resort</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ficha.css">
+</head>
+<body>
+    <div class="ficha-container">
+        <div class="ficha-header">
+            <h1>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Brisa Imperial Resort
+            </h1>
+            <h2>Ficha de Reserva</h2>
+        </div>
+        <div id="ficha-content" class="ficha-content">
+            <div style="text-align: center; padding: 3rem;">
+                <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #667eea; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 1rem; color: #666;">Carregando dados da reserva...</p>
+            </div>
+        </div>
+        <style>
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+    </div>
+    <script src="js/ficha.js"></script>
+</body>
+</html>
+
+
+
+
+

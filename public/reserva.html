@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva - Brisa Imperial Resort</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/reserva-nova.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" fill="#0e8d7f" stroke="#0e8d7f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Brisa Imperial Resort
+                </h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Início</a></li>
+                <li><a href="/quartos">Quartos</a></li>
+                <li><a href="/reserva" class="active">Reserva</a></li>
+                <li><a href="/sobre">Sobre</a></li>
+                <li><a href="/contato">Contato</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Reserva Section -->
+    <section class="reserva-nova-section" style="padding-top: 100px;">
+        <div class="container-reserva">
+            <!-- Bloco 1: Calendário (Check-in e Check-out) -->
+            <div class="bloco-calendario">
+                <h2 class="bloco-titulo">Selecione suas datas</h2>
+                <div class="campos-datas">
+                    <div class="campo-data">
+                        <label for="checkin-field">Check-in</label>
+                        <input type="text" id="checkin-field" readonly placeholder="Selecione a data">
+                    </div>
+                    <div class="campo-data">
+                        <label for="checkout-field">Check-out</label>
+                        <input type="text" id="checkout-field" readonly placeholder="Selecione a data">
+                    </div>
+                </div>
+                <div id="calendario-container" class="calendario-container">
+                    <div class="calendario-header">
+                        <button class="btn-mes" id="btn-mes-anterior">‹</button>
+                        <div class="meses-titulos">
+                            <span id="mes1-titulo"></span>
+                            <span id="mes2-titulo"></span>
+                        </div>
+                        <button class="btn-mes" id="btn-mes-proximo">›</button>
+                    </div>
+                    <div class="calendario-meses">
+                        <div class="calendario-mes" id="calendario-mes1"></div>
+                        <div class="calendario-mes" id="calendario-mes2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloco 2: Seleção de Hóspedes -->
+            <div class="bloco-hospedes">
+                <h2 class="bloco-titulo">Hóspedes</h2>
+                <div class="hospedes-selecao">
+                    <div class="hospede-item">
+                        <label>Adultos</label>
+                        <div class="contador">
+                            <button type="button" class="btn-contador" id="btn-adultos-menos">−</button>
+                            <span class="contador-valor" id="adultos-valor">2</span>
+                            <button type="button" class="btn-contador" id="btn-adultos-mais">+</button>
+                        </div>
+                    </div>
+                    <div class="hospede-item">
+                        <label>Crianças</label>
+                        <div class="contador">
+                            <button type="button" class="btn-contador" id="btn-criancas-menos">−</button>
+                            <span class="contador-valor" id="criancas-valor">0</span>
+                            <button type="button" class="btn-contador" id="btn-criancas-mais">+</button>
+                        </div>
+                    </div>
+                    <div class="hospede-item">
+                        <label>Nome completo *</label>
+                        <input type="text" id="nome-completo-hospede" name="nome_completo" required placeholder="Digite seu nome completo" class="campo-hospede">
+                        <span class="mensagem-erro" id="erro-nome"></span>
+                    </div>
+                    <div class="hospede-item">
+                        <label>Número de telefone *</label>
+                        <input type="tel" id="telefone-hospede" name="telefone" required placeholder="(00) 00000-0000" class="campo-hospede">
+                        <span class="mensagem-erro" id="erro-telefone"></span>
+                    </div>
+                    <div class="hospede-item">
+                        <label>E-mail *</label>
+                        <input type="email" id="email-hospede" name="email" required placeholder="seu@email.com" class="campo-hospede">
+                        <span class="mensagem-erro" id="erro-email"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloco 3: Seleção de Suíte -->
+            <div class="bloco-suites">
+                <h2 class="bloco-titulo">Escolha sua Suíte</h2>
+                <div id="suites-container" class="suites-container">
+                    <!-- Suítes serão carregadas aqui -->
+                </div>
+            </div>
+
+            <!-- Bloco 4: Botão Finalizar -->
+            <div class="bloco-resumo">
+                <button type="button" id="btn-finalizar-reserva" class="btn-finalizar" disabled>Finalizar Reserva</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Brisa Imperial Resort</h3>
+                    <p>Seu refúgio de luxo na Bahia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="/">Início</a></li>
+                        <li><a href="/quartos">Quartos</a></li>
+                        <li><a href="/reserva">Reservar</a></li>
+                        <li><a href="/sobre">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                            <path d="M22 16.92V19.92C22.0011 20.1985 21.9441 20.4742 21.8325 20.7292C21.7209 20.9842 21.5573 21.2126 21.3523 21.3992C21.1473 21.5857 20.9053 21.7262 20.6429 21.8117C20.3805 21.8971 20.1036 21.9256 19.83 21.895C16.7428 21.5356 13.787 20.5301 11.19 18.96C8.77382 17.5546 6.72533 15.5061 5.32 13.09C3.74996 10.4922 2.74449 7.53587 2.385 4.448C2.35441 4.17451 2.38284 3.89757 2.46821 3.63519C2.55359 3.37282 2.69398 3.1309 2.88043 2.926C3.06687 2.7211 3.29522 2.55757 3.55015 2.44607C3.80508 2.33457 4.08079 2.27766 4.36 2.279H7.36C7.96282 2.279 8.54113 2.51857 8.96351 2.94096C9.3859 3.36334 9.62547 3.94165 9.62547 4.544C9.62547 5.14635 9.3859 5.72466 8.96351 6.14704C8.54113 6.56943 7.96282 6.809 7.36 6.809C7.36 8.5 7.89 10.09 8.79 11.39C9.69 12.69 10.89 13.89 12.19 14.79C13.49 15.69 15.09 16.22 16.78 16.22C17.3824 16.22 17.9607 16.4596 18.3831 16.8819C18.8054 17.3043 19.045 17.8826 19.045 18.485V21.485C19.045 22.0874 18.8054 22.6657 18.3831 23.0881C17.9607 23.5104 17.3824 23.75 16.78 23.75H13.78" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        (71) 99845-3271
+                    </p>
+                    <p>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                            <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="L22 6L12 13L2 6" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        contato.brisaresort@gmail.com
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Brisa Imperial Resort. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/reserva-nova.js"></script>
+</body>
+</html>
